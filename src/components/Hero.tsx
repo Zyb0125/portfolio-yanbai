@@ -1,0 +1,118 @@
+import { siteContent } from '../data/content'
+import SoftAurora from './SoftAurora'
+import LineSidebar from './LineSidebar'
+import SpecularButton from './SpecularButton'
+import ShinyText from './ShinyText'
+import PortfolioModal from './PortfolioModal'
+import { useState } from 'react'
+
+export default function Hero() {
+  const scrollTo = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  // 作品集长图弹窗状态
+  const [isPortfolioOpen, setIsPortfolioOpen] = useState(false)
+
+  // 本地作品集长图资源路径（public 目录下的图片）
+  const portfolioImage = '/images/portfolio.png'
+
+  return (
+    <section className="hero" id="hero">
+      <div className="hero__video-wrap">
+        <SoftAurora
+          speed={0.6}
+          scale={1.5}
+          brightness={1.4}
+          color1="#a5b4fc"
+          color2="#f0abfc"
+          noiseFrequency={2.5}
+          noiseAmplitude={1.0}
+          bandHeight={0.5}
+          bandSpread={1.0}
+          octaveDecay={0.1}
+          layerOffset={0.15}
+          colorSpeed={1.0}
+          enableMouseInteraction={true}
+          mouseInfluence={0.25}
+        />
+        <div className="hero__overlay" />
+        <div className="hero__grid" aria-hidden="true" />
+      </div>
+
+      <div className="container hero__content">
+        <div className="hero__center">
+          <span className="hero__eyebrow-tag">Design Works</span>
+
+          <h1 className="hero__title">
+            <ShinyText
+              text={siteContent.nameEn}
+              speed={2}
+              delay={0}
+              color="#60a5fa"
+              shineColor="#93c5fd"
+              spread={90}
+              direction="right"
+              className="hero__title-en"
+            />
+            <span className="hero__title-cn">{siteContent.name}</span>
+          </h1>
+
+          <p className="hero__subtitle">{siteContent.heroSubtitle}</p>
+
+          <div className="hero__actions">
+            <SpecularButton
+              size="lg"
+              radius={20}
+              lineColor="#f0abfc"
+              baseColor="#3a3a4a"
+              textColor="#ffffff"
+              intensity={2.5}
+              shineSize={12}
+              shineFade={35}
+              thickness={1.5}
+              followMouse
+              proximity={200}
+              onClick={() => setIsPortfolioOpen(true)}
+            >
+              查看作品
+            </SpecularButton>
+            <button className="btn btn--ghost" onClick={() => scrollTo('#contact')}>
+              联系合作 →
+            </button>
+          </div>
+        </div>
+
+        <div className="hero__sidebar">
+          <LineSidebar
+            items={['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'Blender', 'Cinema 4D', '3dsMax', 'Axure']}
+            accentColor="#f0abfc"
+            textColor="#6a6a7a"
+            markerColor="#3a3a4a"
+            showIndex={false}
+            showMarker={true}
+            proximityRadius={60}
+            maxShift={15}
+            itemGap={24}
+            fontSize={0.65}
+            smoothing={120}
+            reverse={true}
+          />
+        </div>
+
+        <div className="hero__scroll-hint" aria-hidden="true">
+          <span>Scroll</span>
+          <div className="hero__scroll-line" />
+        </div>
+      </div>
+
+      {/* 作品集长图弹窗 —— 点击查看作品触发 */}
+      <PortfolioModal
+        isOpen={isPortfolioOpen}
+        onClose={() => setIsPortfolioOpen(false)}
+        imageSrc={portfolioImage}
+        alt="张岩柏作品集长图"
+      />
+    </section>
+  )
+}

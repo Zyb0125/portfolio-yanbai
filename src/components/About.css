@@ -1,0 +1,177 @@
+.about__career {
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+/* ── 证书标签（与 about__role-tag 视觉一致） ── */
+.about__cert-tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px !important;
+  font-size: 0.8125rem;
+  border: 1px solid rgba(125, 211, 252, 0.15);
+  border-radius: 100px !important;
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+  color: inherit;
+  font-family: inherit;
+  background: transparent;
+}
+
+.about__cert-tag:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.about__cert-tag:focus-visible {
+  outline: 2px solid var(--accent, #c4b5fd);
+  outline-offset: 2px;
+}
+
+.about__cert-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c4b5fd, #7c3aed);
+  flex-shrink: 0;
+}
+
+.about__cert-text {
+  letter-spacing: 0.02em;
+}
+
+.about__cert-icon {
+  display: flex;
+  align-items: center;
+  color: rgba(196, 181, 253, 0.7);
+  transition: color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.about__cert-tag:hover .about__cert-icon {
+  color: #c4b5fd;
+}
+
+.about__career-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.about__career-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.about__career-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 2px;
+}
+
+.about__career-list::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.2);
+  border-radius: 2px;
+}
+
+.about__career-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 0.35);
+}
+
+.about__career-item {
+  flex-shrink: 0;
+  background: rgba(18, 18, 24, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.about__career-item:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(18, 18, 24, 1);
+}
+
+.about__career-item.is-expanded {
+  border-color: rgba(125, 211, 252, 0.2);
+}
+
+.about__career-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-align: left;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.about__career-header:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.about__career-period {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.about__career-sep {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.about__career-company {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.about__career-position {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-right: 4px;
+}
+
+.about__career-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  transition: transform 0.3s ease, color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.about__career-item.is-expanded .about__career-arrow {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.about__career-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.about__career-item.is-expanded .about__career-content {
+  max-height: 80px;
+}
+
+.about__career-responsibilities {
+  padding: 0 12px 10px 12px;
+}
+
+.about__career-text {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding-left: 0;
+}
