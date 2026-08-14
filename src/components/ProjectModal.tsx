@@ -97,23 +97,24 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
 
         {/* 可滚动主体 */}
         <div className="project-modal__body">
-          {/* 顶部视频 / 主图 */}
-          <div className="project-modal__media">
-            {project.video ? (
-              <video
-                src={project.video}
-                controls
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="project-modal__video"
-                poster={project.image}
-              />
-            ) : (
-              <img src={project.image} alt={project.title} className="project-modal__image" />
-            )}
-          </div>
+          {project.video ? (
+            <video
+              src={project.video}
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="project-modal__video"
+              poster={project.image}
+            />
+          ) : (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="project-modal__image"
+            />
+          )}
 
           {/* 项目图文详情 */}
           <div className="project-modal__info">

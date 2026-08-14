@@ -35,7 +35,7 @@ export default function Projects() {
     details: (project as { details?: string }).details,
     category: project.category,
     year: project.year,
-    video: project.video,
+    video: (project as { video?: string }).video,
     images: (project as { images?: string[] }).images,
   }));
 

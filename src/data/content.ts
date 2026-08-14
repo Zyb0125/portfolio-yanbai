@@ -27,10 +27,8 @@ export const siteContent = {
       title: '卫星测试控制系统',
       category: 'B 端 · 航天科技',
       description: '任务规划、轨道设计、指令管理全流程界面重构，深色科技风信息可视化。',
-      image:
-        '/images/ck-wireframe.png',
-      video:
-        '/video/satellite-demo.mp4',
+      image: '/images/ck-wireframe.png',
+      video: '/video/satellite-demo.mp4',
       year: '2025',
       images: [
         '/images/detail-01.png',
@@ -44,10 +42,8 @@ export const siteContent = {
       title: '地面站管理控制系统',
       category: 'B端系统 · 后台设计',
       description: '生成式 AI 工具的交互与视觉系统设计，平衡效率感与创作仪式感。',
-      image:
-        '/images/dmzqt-wireframe.png',
-      video:
-        '/video/dmzqt-demo.mp4',
+      image: '/images/dmzqt-wireframe.png',
+      video: '/video/dmzqt-demo.mp4',
       year: '2024',
       images: [
         '/images/ai-01.png',
