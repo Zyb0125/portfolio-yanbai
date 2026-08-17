@@ -12,6 +12,7 @@
 
   position: relative;
   display: flex;
+  height: 100%;
 }
 
 .line-sidebar--markers {
@@ -37,6 +38,7 @@
   justify-content: center;
   gap: var(--item-gap);
   flex: 1;
+  min-height: 100%;
 }
 
 .line-sidebar__item {
