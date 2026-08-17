@@ -4,6 +4,7 @@ import MagicCard from './MagicCard'
 import SectionHeader from './SectionHeader'
 import SpotlightCard from './SpotlightCard'
 import PortfolioModal from './PortfolioModal'
+import ScrollReveal from './ScrollReveal'
 import './MagicCard.css'
 import './About.css'
 
@@ -77,14 +78,16 @@ export default function About() {
   return (
     <section className="about section" id="about">
       <div className="container">
-        <SectionHeader
-          label="About"
-          title="个人经历"
-          shinyLabel={true}
-        />
+        <ScrollReveal>
+          <SectionHeader
+            label="About"
+            title="个人经历"
+            shinyLabel={true}
+          />
+        </ScrollReveal>
 
         <div className="about__grid">
-          <div className="about__portrait">
+          <ScrollReveal className="about__portrait" staggerIndex={0}>
             <div className="about__portrait-frame">
               <img
                 src="/portrait.jpg"
@@ -104,10 +107,10 @@ export default function About() {
               <span className="about__contact-label">Phone</span>
               <span className="about__contact-value">{about.location}</span>
             </MagicCard>
-          </div>
+          </ScrollReveal>
 
           <div className="about__content">
-            <div className="about__top">
+            <ScrollReveal className="about__top">
               <p className="about__intro">{about.intro}</p>
               <p className="about__experience">{about.experience}</p>
               <p className="about__quote">
@@ -181,9 +184,9 @@ export default function About() {
                   ))}
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="about__stats-row">
+            <ScrollReveal className="about__stats-row" staggerIndex={1}>
               {about.stats.map((stat) => (
                 <MagicCard
                   key={stat.label}
@@ -194,7 +197,7 @@ export default function About() {
                   <span className="about__stat-label">{stat.label}</span>
                 </MagicCard>
               ))}
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import LineSidebar from './LineSidebar'
 import SpecularButton from './SpecularButton'
 import ShinyText from './ShinyText'
 import PortfolioModal from './PortfolioModal'
+import FadeIn from './FadeIn'
 import { useState } from 'react'
 
 export default function Hero() {
@@ -41,7 +42,7 @@ export default function Hero() {
       </div>
 
       <div className="container hero__content">
-        <div className="hero__center">
+        <FadeIn className="hero__center" staggerIndex={0}>
           <span className="hero__eyebrow-tag">Design Works</span>
 
           <h1 className="hero__title">
@@ -81,9 +82,9 @@ export default function Hero() {
               联系合作 →
             </button>
           </div>
-        </div>
+        </FadeIn>
 
-        <div className="hero__sidebar">
+        <FadeIn className="hero__sidebar" staggerIndex={1}>
           <LineSidebar
             items={['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'Blender', 'Cinema 4D', '3dsMax', 'Axure']}
             accentColor="#f0abfc"
@@ -98,12 +99,12 @@ export default function Hero() {
             smoothing={120}
             reverse={true}
           />
-        </div>
+        </FadeIn>
 
-        <div className="hero__scroll-hint" aria-hidden="true">
+        <FadeIn className="hero__scroll-hint" staggerIndex={2}>
           <span>Scroll</span>
           <div className="hero__scroll-line" />
-        </div>
+        </FadeIn>
       </div>
 
       {/* 作品集长图弹窗 —— 点击查看作品触发 */}

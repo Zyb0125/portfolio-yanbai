@@ -3,6 +3,7 @@ import { siteContent } from '../data/content';
 import AccordionGallery from './AccordionGallery';
 import ProjectModal from './ProjectModal';
 import SectionHeader from './SectionHeader';
+import ScrollReveal from './ScrollReveal';
 
 type GalleryItem = {
   image: string;
@@ -56,31 +57,35 @@ export default function Projects() {
   return (
     <section className="projects section" id="projects">
       <div className="container">
-        <SectionHeader
-          label="Selected Work"
-          title="项目介绍"
-          description="涵盖航天科技 B 端、AI 产品界面与品牌视觉等方向的代表性案例"
-          shinyTitle={true}
-          shinyLabel={true}
-          titleColor="#ffffff"
-        />
-
-        <div className="projects__gallery">
-          <AccordionGallery
-            items={galleryItems}
-            defaultIndex={0}
-            height={520}
-            gap={14}
-            radius={20}
-            expandRatio={0.48}
-            trigger="hover"
-            showLabels={true}
-            grayscale={true}
-            accentColor="#c4b5fd"
-            overlayColor="#0e0e12"
-            onItemClick={handleItemClick}
+        <ScrollReveal>
+          <SectionHeader
+            label="Selected Work"
+            title="项目介绍"
+            description="涵盖航天科技 B 端、AI 产品界面与品牌视觉等方向的代表性案例"
+            shinyTitle={true}
+            shinyLabel={true}
+            titleColor="#ffffff"
           />
-        </div>
+        </ScrollReveal>
+
+        <ScrollReveal staggerIndex={1}>
+          <div className="projects__gallery">
+            <AccordionGallery
+              items={galleryItems}
+              defaultIndex={0}
+              height={520}
+              gap={14}
+              radius={20}
+              expandRatio={0.48}
+              trigger="hover"
+              showLabels={true}
+              grayscale={true}
+              accentColor="#c4b5fd"
+              overlayColor="#0e0e12"
+              onItemClick={handleItemClick}
+            />
+          </div>
+        </ScrollReveal>
       </div>
 
       <ProjectModal

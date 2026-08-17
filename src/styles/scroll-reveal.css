@@ -1,0 +1,53 @@
+/* =====================================================================
+   Scroll Reveal Animation — global entrance animation system
+   All timing / distance values are driven by CSS custom properties set
+   by the JS components, so you can tweak everything in one place.
+   ===================================================================== */
+
+/* ── Scroll Reveal ── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 24px));
+  transition:
+    opacity var(--reveal-duration, 0.5s) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--reveal-duration, 0.5s) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Page-load FadeIn (Hero) ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(var(--fade-y, 24px));
+  transition:
+    opacity var(--fade-duration, 0.6s) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--fade-duration, 0.6s) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Stagger delay helper classes ── */
+.stagger-1 { --stagger-delay: 0.08s; transition-delay: var(--stagger-delay) !important; }
+.stagger-2 { --stagger-delay: 0.16s; transition-delay: var(--stagger-delay) !important; }
+.stagger-3 { --stagger-delay: 0.24s; transition-delay: var(--stagger-delay) !important; }
+.stagger-4 { --stagger-delay: 0.32s; transition-delay: var(--stagger-delay) !important; }
+.stagger-5 { --stagger-delay: 0.40s; transition-delay: var(--stagger-delay) !important; }
+.stagger-6 { --stagger-delay: 0.48s; transition-delay: var(--stagger-delay) !important; }
+
+/* ── Global reduced-motion override ── */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
