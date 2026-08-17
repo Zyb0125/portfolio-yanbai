@@ -53,23 +53,10 @@ export default function Contact() {
           glowColor="210 95% 72%"
           colors={['#7dd3fc', '#a78bfa', '#22d3ee']}
         >
-       <div
-          className="contact__email-row"
-          style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          width: "100%",
-          padding: "1.4em 2em",
-          gap: "1rem",
-          border: "1px solid rgba(125, 211, 252, 0.45)",
-          borderRadius: "100px",
-          boxSizing: "border-box"
-  }}
->
-  <a href={`mailto:${contact.email}`} className="contact__email">
-    {contact.email}
-  </a>
+          <div className="contact__email-row">
+            <a href={`mailto:${contact.email}`} className="contact__email">
+              {contact.email}
+            </a>
             <button
               className="contact__copy-btn"
               onClick={handleCopyEmail}

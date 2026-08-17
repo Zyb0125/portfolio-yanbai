@@ -4,6 +4,11 @@ import './SpecularButton.css';
 
 const PAD = 20;
 
+// Detect touch device to disable mouse-tracking effects on mobile
+const isTouchDevice = () =>
+  typeof window !== 'undefined' &&
+  ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+
 interface SpecularButtonProps {
   children?: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
@@ -120,9 +125,9 @@ const SpecularButton = ({
     shineFade,
     thickness,
     speed,
-    followMouse,
-    proximity,
-    autoAnimate,
+    followMouse: isTouchDevice() ? false : followMouse,
+    proximity: isTouchDevice() ? 0 : proximity,
+    autoAnimate: isTouchDevice() ? true : autoAnimate,
   });
 
   useEffect(() => {

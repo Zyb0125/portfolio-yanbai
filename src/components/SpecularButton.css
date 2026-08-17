@@ -79,3 +79,23 @@
   position: relative;
   z-index: 2;
 }
+
+/* Mobile touch target minimum */
+@media (max-width: 767px) {
+  .specular-button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .specular-button--sm {
+    padding: 12px 20px;
+  }
+
+  .specular-button--md {
+    padding: 14px 28px;
+  }
+
+  .specular-button--lg {
+    padding: 16px 32px;
+  }
+}

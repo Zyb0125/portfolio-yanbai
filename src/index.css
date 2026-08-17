@@ -304,8 +304,164 @@ button {
   margin: 0 2px;
 }
 
+/* ── Hamburger button ── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.navbar__hamburger:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar__hamburger-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text-secondary);
+  border-radius: 1px;
+  transition: background 0.2s;
+}
+
+.navbar__hamburger:hover .navbar__hamburger-bar {
+  background: var(--text-primary);
+}
+
+/* ── Mobile Drawer Overlay ── */
+.navbar__drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 6, 8, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Mobile Drawer Panel ── */
+.navbar__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 85vw);
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.navbar__drawer.is-open {
+  transform: translateX(0);
+}
+
+.navbar__drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar__drawer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.navbar__drawer-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.navbar__drawer-nav {
+  list-style: none;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar__drawer-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+  min-height: 44px;
+}
+
+.navbar__drawer-link:hover,
+.navbar__drawer-link.is-active {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.navbar__drawer-link-en {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.navbar__drawer-link-cn {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.navbar__drawer-link:hover .navbar__drawer-link-en,
+.navbar__drawer-link.is-active .navbar__drawer-link-en {
+  color: var(--text-primary);
+}
+
+.navbar__drawer-link:hover .navbar__drawer-link-cn,
+.navbar__drawer-link.is-active .navbar__drawer-link-cn {
+  color: var(--accent);
+}
+
 /* ── Responsive ── */
 @media (max-width: 900px) {
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
   .navbar__logo-text {
     display: none;
   }
@@ -942,6 +1098,12 @@ a.about__contact-value:hover {
   height: 100%;
 }
 
+@media (max-width: 767px) {
+  .strength-card {
+    padding: 1.5em !important;
+  }
+}
+
 .strength-card__icon {
   display: block;
   font-size: 1.5rem;
@@ -1067,7 +1229,12 @@ a.about__contact-value:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px 0 24px;
+  width: 100%;
+  padding: 1.4em 2em;
+  gap: 1rem;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  border-radius: 100px;
+  box-sizing: border-box;
 }
 
 .contact__email {
@@ -1078,6 +1245,7 @@ a.about__contact-value:hover {
   color: var(--text-primary);
   padding: 12px 0;
   transition: color 0.3s;
+  word-break: break-all;
 }
 
 .contact__email:hover {
@@ -1095,6 +1263,9 @@ a.about__contact-value:hover {
   cursor: pointer;
   border-radius: 8px;
   transition: color 0.25s, opacity 0.25s, background-color 0.25s;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
 }
 
 .contact__copy-btn:hover {
@@ -1133,6 +1304,9 @@ a.about__contact-value:hover {
   border: 1px solid var(--border);
   border-radius: 100px;
   transition: color 0.3s, border-color 0.3s;
+  min-height: 44px;
+  min-width: 44px;
+  text-align: center;
 }
 
 .contact__social-link:hover {
@@ -1179,19 +1353,159 @@ a.about__contact-value:hover {
   opacity: 0.4;
 }
 
-/* ── Responsive (minimal, PC-first) ── */
-@media (max-width: 1200px) {
-  .about__grid {
-    grid-template-columns: 1fr;
+/* Mobile contact row email + copy button stacking */
+@media (max-width: 767px) {
+  .contact__email-row {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
   }
 
+  .contact__email {
+    font-size: clamp(1rem, 3.5vw, 1.25rem);
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .contact__copy-btn {
+    margin: 0 auto;
+  }
+
+  .contact__orb--1,
+  .contact__orb--2 {
+    width: 240px;
+    height: 240px;
+  }
+
+  .contact__orb--1 {
+    top: -5%;
+    left: 0%;
+  }
+
+  .contact__orb--2 {
+    bottom: -5%;
+    right: 0%;
+  }
+
+  .contact__social {
+    gap: 10px;
+  }
+
+  .contact__social-link {
+    font-size: 0.8125rem;
+    padding: 10px 18px;
+  }
+
+  .contact__toast {
+    bottom: 24px;
+    left: 16px;
+    right: 16px;
+    transform: none;
+    text-align: center;
+  }
+}
+
+/* ── Mobile Global Overrides ── */
+@media (max-width: 767px) {
+  :root {
+    --nav-height: 64px;
+    --gutter: clamp(16px, 4vw, 32px);
+    --section-gap: clamp(64px, 10vh, 100px);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Video / image max-width on mobile */
+  video,
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Button touch target ≥44px */
+  .btn,
+  button:not(.navbar__hamburger):not(.navbar__drawer-close):not(.project-modal__close) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Hero sidebar hidden on mobile */
+  .hero__sidebar {
+    display: none;
+  }
+
+  /* Hero scroll hint hidden */
+  .hero__scroll-hint {
+    display: none;
+  }
+
+  /* About: portrait full width */
   .about__portrait {
-    max-width: 380px;
+    width: 100%;
+    max-width: 100%;
   }
 
-  .about__portrait-frame {
-    flex: none;
-    max-height: none;
+  /* About stats: 2 columns on mobile */
+  .about__stats-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px;
+  }
+
+  /* Strengths: single column on mobile */
+  .strengths__grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* Contact social: center aligned */
+  .contact__social {
+    justify-content: center;
+  }
+
+  /* Section header row stacked on mobile */
+  .section-header--row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+
+  /* Remove custom cursor on mobile */
+  * {
+    cursor: auto !important;
+  }
+
+  /* Footer adjustments */
+  .contact__footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  /* About career header: wrap */
+  .about__career-header {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .about__career-period {
+    width: 100%;
+  }
+}
+
+/* ── Tablet (768px–1024px) ── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  :root {
+    --section-gap: clamp(80px, 10vh, 120px);
+  }
+
+  .strengths__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .about__stats-row {
+    grid-template-columns: repeat(4, 1fr) !important;
   }
 }
 

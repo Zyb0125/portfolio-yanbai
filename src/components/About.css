@@ -111,6 +111,45 @@
   transition: background-color 0.2s ease;
 }
 
+@media (max-width: 767px) {
+  .about__career-header {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .about__career-period {
+    width: 100%;
+    font-size: 0.6875rem;
+  }
+
+  .about__career-company {
+    font-size: 0.8125rem;
+  }
+
+  .about__career-position {
+    font-size: 0.6875rem;
+    padding-right: 0;
+    margin-left: 0;
+  }
+
+  .about__career-sep {
+    display: none;
+  }
+
+  .about__career-arrow {
+    margin-left: auto;
+  }
+
+  .about__career-list {
+    max-height: none;
+  }
+
+  .about__career-responsibilities {
+    padding: 0 12px 12px;
+  }
+}
+
 .about__career-header:hover {
   background: rgba(255, 255, 255, 0.02);
 }

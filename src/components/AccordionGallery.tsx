@@ -85,6 +85,11 @@ const AccordionGallery = ({
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false;
 
+  // On touch devices, force click trigger instead of hover
+  const isTouch = typeof window !== 'undefined' &&
+    ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+  const resolvedTrigger = isTouch ? 'click' : trigger;
+
   const applyLayout = useCallback(
     (animate: boolean) => {
       const panels = panelRefs.current;
@@ -180,7 +185,7 @@ const AccordionGallery = ({
   }, []);
 
   const handleEnter = (i: number) => {
-    if (trigger === 'hover') setActive(i);
+    if (resolvedTrigger === 'hover') setActive(i);
 
     // hover 进入该卡片时，播放对应视频
     const v = videoRefs.current[i];
@@ -250,7 +255,7 @@ const AccordionGallery = ({
             onClick={(e: React.MouseEvent) => {
               // hover 模式下点击也触发回调（打开详情弹窗），阻止链接默认跳转
               e.preventDefault();
-              if (trigger !== 'hover') handleClick(i, e, item);
+              if (resolvedTrigger !== 'hover') handleClick(i, e, item);
               else onItemClick?.(i, item);
             }}
             onMouseEnter={() => handleEnter(i)}
