@@ -27,7 +27,7 @@ export const siteContent = {
       title: '卫星测试控制系统',
       category: 'B 端 · 航天科技',
       description: '任务规划、轨道设计、指令管理全流程界面重构，深色科技风信息可视化。',
-      image: '/images/ck-wireframe.png',
+      image: '/images/satellite-demo.png',
       video: '/video/satellite-demo.mp4',
       year: '2025',
       images: [
@@ -42,7 +42,7 @@ export const siteContent = {
       title: '地面站管理控制系统',
       category: 'B端系统 · 后台设计',
       description: '生成式 AI 工具的交互与视觉系统设计，平衡效率感与创作仪式感。',
-      image: '/images/dmzqt-wireframe.png',
+      image: '/images/dmzqt-demo.png',
       video: '/video/dmzqt-demo.mp4',
       year: '2024',
       images: [
@@ -57,10 +57,10 @@ export const siteContent = {
       category: 'B端系统 · 后台设计',
       description: '从 Logo 到延展应用的全链路品牌视觉规范，建立统一的品牌语言。',
       image:
-        '/images/dm-wireframe.png',
+        '/images/dm-demo.png',
       video:
         '/video/dm-demo.mp4',
-      year: '2024',images: [
+      year: '2020',images: [
         '/images/brand-01.png',
         '/images/brand-02.png',
         '/images/brand-03.png',
@@ -79,10 +79,10 @@ export const siteContent = {
       category: 'B端系统 · 后台设计',
       description: '基于业务目标梳理用户使用流程，重构信息布局，优化信息层级、色彩体系与动效规范，兼顾专业场景可读性与视觉表现力。',
       image:
-        '/images/wr-wireframe.png',
+        '/images/wr-demo.png',
       video:
         '/video/wr-demo.mp4',
-      year: '2023',
+      year: '2020',
       images: [
         '/images/dashboard-01.png',
         '/images/dashboard-02.png',
@@ -95,10 +95,10 @@ export const siteContent = {
       category: 'B端系统 · 后台设计',
       description: '设备连接、数据采集与远程控制的一体化管控界面设计。',
       image:
-        '/images/zl-wireframe.png',
+        '/images/zl-demo.png',
       video:
         '/video/zl-demo.mp4',
-      year: '2023',images: [
+      year: '2025',images: [
         '/images/iot-system-01.png',
         '/images/iot-system-02.png',
         '/images/iot-system-03.png'
@@ -110,10 +110,10 @@ export const siteContent = {
       category: '数据可视化 · 大屏组件库',
       description: '搭建可视化大屏组件化设计体系，规范数据看板、三维展示、实时监控等场景设计语言。沉淀可复用可视化组件，统一视觉标准。',
       image:
-        '/images/qtt-wireframe.png',
+        '/images/dp-demo.png',
       video:
         '/video/dp-demo.mp4',
-      year: '2022',
+      year: '2020-2026',
       images: [
         '/images/component-lib-01.png',
         '/images/component-lib-02.png',
