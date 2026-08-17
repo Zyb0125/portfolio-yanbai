@@ -1,13 +1,8 @@
-import React, { useRef, useEffect, MouseEventHandler } from 'react';
+import React, { useRef, useEffect, useState, MouseEventHandler } from 'react';
 import { Renderer, Program, Mesh, Triangle, Color } from 'ogl';
 import './SpecularButton.css';
 
 const PAD = 20;
-
-// Detect touch device to disable mouse-tracking effects on mobile
-const isTouchDevice = () =>
-  typeof window !== 'undefined' &&
-  ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 
 interface SpecularButtonProps {
   children?: React.ReactNode;
@@ -125,15 +120,34 @@ const SpecularButton = ({
     shineFade,
     thickness,
     speed,
-    followMouse: isTouchDevice() ? false : followMouse,
-    proximity: isTouchDevice() ? 0 : proximity,
-    autoAnimate: isTouchDevice() ? true : autoAnimate,
+    followMouse,
+    proximity,
+    autoAnimate,
   });
+  // Detect touch on first user interaction to avoid SSR / module-load issues
+  const [isTouch, setIsTouch] = useState(false);
+  const touchDetected = useRef(false);
 
   useEffect(() => {
     const btn = btnRef.current;
     const fx = fxRef.current;
     if (!btn || !fx) return;
+
+    // Detect touch device on first interaction — if touch, force autoAnimate
+    const detectTouch = () => {
+      if (touchDetected.current) return;
+      const isTouch =
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0;
+      if (isTouch) {
+        touchDetected.current = true;
+        setIsTouch(true);
+        propsRef.current.autoAnimate = true;
+        propsRef.current.followMouse = false;
+        propsRef.current.proximity = 0;
+      }
+    };
+    btn.addEventListener('pointerdown', detectTouch, { once: true });
 
     const dpr = window.devicePixelRatio || 1;
     const renderer = new Renderer({
@@ -228,15 +242,19 @@ const SpecularButton = ({
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       const p = propsRef.current;
+      // On touch devices, disable followMouse and force autoAnimate
+      const isTouchActive = touchDetected.current;
+      const effectiveFollowMouse = isTouchActive ? false : p.followMouse;
+      const effectiveAutoAnimate = isTouchActive ? true : p.autoAnimate;
 
       idleAngle += p.speed * dt;
       const steer =
-        p.followMouse && pointerAngle != null && (!p.autoAnimate || proximityT > 0);
+        effectiveFollowMouse && pointerAngle != null && (!effectiveAutoAnimate || proximityT > 0);
       const target = steer && pointerAngle !== null ? pointerAngle : idleAngle;
       const diff = ((target - angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       angle += diff * (1 - Math.exp(-dt * 7));
 
-      const brightTarget = p.autoAnimate ? 1 : proximityT;
+      const brightTarget = effectiveAutoAnimate ? 1 : proximityT;
       bright += (brightTarget - bright) * (1 - Math.exp(-dt * 8));
 
       lineC.set(p.lineColor);
