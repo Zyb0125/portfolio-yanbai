@@ -42,64 +42,66 @@ export default function Hero() {
       </div>
 
       <div className="container hero__content">
-        <FadeIn className="hero__center" staggerIndex={0}>
-          <span className="hero__eyebrow-tag">Design Works</span>
+        <div className="hero__row">
+          <FadeIn className="hero__center" staggerIndex={0}>
+            <span className="hero__eyebrow-tag">Design Works</span>
 
-          <h1 className="hero__title">
-            <ShinyText
-              text={siteContent.nameEn}
-              speed={2}
-              delay={0}
-              color="#60a5fa"
-              shineColor="#93c5fd"
-              spread={90}
-              direction="right"
-              className="hero__title-en"
+            <h1 className="hero__title">
+              <ShinyText
+                text={siteContent.nameEn}
+                speed={2}
+                delay={0}
+                color="#60a5fa"
+                shineColor="#93c5fd"
+                spread={90}
+                direction="right"
+                className="hero__title-en"
+              />
+              <span className="hero__title-cn">{siteContent.name}</span>
+            </h1>
+
+            <p className="hero__subtitle">{siteContent.heroSubtitle}</p>
+
+            <div className="hero__actions">
+              <SpecularButton
+                size="lg"
+                radius={20}
+                lineColor="#f0abfc"
+                baseColor="#3a3a4a"
+                textColor="#ffffff"
+                intensity={2.5}
+                shineSize={12}
+                shineFade={35}
+                thickness={1.5}
+                followMouse
+                proximity={200}
+                onClick={() => setIsPortfolioOpen(true)}
+              >
+                查看作品
+              </SpecularButton>
+              <button className="btn btn--ghost" onClick={() => scrollTo('#contact')}>
+                联系合作 →
+              </button>
+            </div>
+          </FadeIn>
+
+          <FadeIn className="hero__sidebar" staggerIndex={1}>
+            <LineSidebar
+              items={['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'Blender', 'Cinema 4D', '3dsMax', 'Axure']}
+              accentColor="#f0abfc"
+              textColor="#6a6a7a"
+              markerColor="#3a3a4a"
+              showIndex={false}
+              showMarker={true}
+              proximityRadius={60}
+              maxShift={15}
+              itemGap={24}
+              fontSize={0.65}
+              smoothing={120}
+              reverse={true}
             />
-            <span className="hero__title-cn">{siteContent.name}</span>
-          </h1>
-
-          <p className="hero__subtitle">{siteContent.heroSubtitle}</p>
-
-          <div className="hero__actions">
-            <SpecularButton
-              size="lg"
-              radius={20}
-              lineColor="#f0abfc"
-              baseColor="#3a3a4a"
-              textColor="#ffffff"
-              intensity={2.5}
-              shineSize={12}
-              shineFade={35}
-              thickness={1.5}
-              followMouse
-              proximity={200}
-              onClick={() => setIsPortfolioOpen(true)}
-            >
-              查看作品
-            </SpecularButton>
-            <button className="btn btn--ghost" onClick={() => scrollTo('#contact')}>
-              联系合作 →
-            </button>
-          </div>
-        </FadeIn>
-
-        <FadeIn className="hero__sidebar" staggerIndex={1}>
-          <LineSidebar
-            items={['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'Blender', 'Cinema 4D', '3dsMax', 'Axure']}
-            accentColor="#f0abfc"
-            textColor="#6a6a7a"
-            markerColor="#3a3a4a"
-            showIndex={false}
-            showMarker={true}
-            proximityRadius={60}
-            maxShift={15}
-            itemGap={24}
-            fontSize={0.65}
-            smoothing={120}
-            reverse={true}
-          />
-        </FadeIn>
+          </FadeIn>
+        </div>
 
         <FadeIn className="hero__scroll-hint" staggerIndex={2}>
           <span>Scroll</span>

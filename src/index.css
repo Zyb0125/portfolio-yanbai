@@ -528,11 +528,19 @@ button {
 .hero__content {
   position: relative;
   z-index: 1;
+  width: 100%;
+  min-height: calc(100vh - var(--nav-height));
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.hero__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-  min-height: calc(100vh - var(--nav-height));
+  gap: clamp(20px, 3vw, 48px);
 }
 
 .hero__center {
@@ -540,9 +548,7 @@ button {
   flex-direction: column;
   gap: 20px;
   max-width: 700px;
-  animation: fadeUp 0.8s var(--ease-out) both;
-  padding-block: clamp(40px, 6vh, 80px);
-  margin-top: -80px;
+  flex: 1;
 }
 
 .hero__eyebrow-tag {
@@ -618,13 +624,13 @@ button {
 }
 
 .hero__sidebar {
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  transform: translateY(-50%);
+  position: sticky;
+  top: calc(var(--nav-height) + clamp(40px, 6vh, 80px));
+  align-self: flex-start;
   z-index: 10;
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  height: 100%;
 }
 
 .hero__scroll-hint {
