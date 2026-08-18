@@ -1,6 +1,6 @@
 export const siteContent = {
   name: '张岩柏',
-  nameEn: 'Design works',
+  nameEn: 'UI/UX Design works',
   roles: ['UI 设计师', 'UX 设计师', '视觉设计师'],
   tagline: '以视觉叙事连接品牌与科技',
   heroSubtitle:
@@ -12,7 +12,7 @@ export const siteContent = {
     experience:
       '拥有10余年设计复合从业经历，深耕UI/UX产品设计领域；早期曾参与五星酒店现场深化落地，依次转型UI设计师、物联网UI设计管理，2019年至今任职微纳星空负责航天产品全链路UI/UX设计。熟练驾驭绘图、交互、三维渲染全类设计软件，独立完成B端测控系统、数据大屏、组件库搭建工作；持有中级设计师证书，累计拿下十余项硬件外观专利，兼具工程落地思维与数字化产品设计能力。',
     location: '18510160125',
-    email: '360674897@qq.com',
+    email: 'zhang‑yanbo@outlook.com',
     stats: [
       { value: '10+', label: '设计从业经验' },
       { value: '30+', label: '落地项目' },
@@ -151,14 +151,14 @@ export const siteContent = {
       id: 'ux',
       title: '复杂系统 UX',
       description:
-        '深耕 B 端与航天科技场景，擅长信息架构梳理与多模块协同的界面设计。',
+        '深耕 B 端与航天卫星遥测遥控科技场景，擅长信息架构梳理与多模块协同的界面设计。',
       icon: '/images/f-icon.png'
     },
     {
       id: 'motion',
       title: '动效与微交互',
       description:
-        '用细腻的动效强化品牌气质与操作反馈，提升产品的精致感与专业度。',
+        '以克制细腻的交互动效强化品牌气质与操作反馈，清晰传递状态变化、引导用户视线层级。',
       icon: '/images/jiao-icon.png'
     },
     {
@@ -175,7 +175,7 @@ export const siteContent = {
     headlineAccent: '有意义的设计',
     description:
       '如果你正在寻找一位兼具视觉审美、AI 产品经验与品牌思维的设计师，欢迎联系我。',
-    email: 'yanbaiz04@gmail.com',
+    email: 'zhang‑yanbo@outlook.com',
     social: [
       { label: 'Behance', href: 'https://behance.net' },
       { label: 'Dribbble', href: 'https://dribbble.com' },
