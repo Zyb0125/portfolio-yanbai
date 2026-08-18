@@ -1160,7 +1160,8 @@ a.about__contact-value:hover {
   position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: center;
   overflow: hidden;
   border-top: 1px solid var(--border);
@@ -2147,6 +2148,7 @@ a.about__contact-value:hover {
 .contact__inner {
   position: relative;
   z-index: 1;
+  width: 100%;
   padding-block: clamp(80px, 12vh, 140px);
   text-align: left;
 }
