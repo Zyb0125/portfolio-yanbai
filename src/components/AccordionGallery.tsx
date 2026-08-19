@@ -28,7 +28,6 @@ type Props = {
   ease?: string;
   parallax?: number;
   tilt?: number;
-  stagger?: number;
   trigger?: 'hover' | 'click';
   showLabels?: boolean;
   grayscale?: boolean;
@@ -59,7 +58,6 @@ const AccordionGallery = ({
   ease = 'power3.out',
   parallax = 0.5,
   tilt = 8,
-  stagger = 0.06,
   trigger = 'hover',
   showLabels = true,
   grayscale = true,
@@ -69,8 +67,6 @@ const AccordionGallery = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const mediaRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const textRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const firstRunRef = useRef(true);
@@ -107,8 +103,6 @@ const AccordionGallery = ({
         if (!panel) return;
         const isActive = i === active;
         const media = mediaRefs.current[i];
-        const bar = barRefs.current[i];
-        const text = textRefs.current[i];
 
         const rot = isActive ? 0 : i < active ? tilt : -tilt;
         const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
@@ -134,19 +128,11 @@ const AccordionGallery = ({
             0
           );
         }
-
-        if (showLabels && bar && text) {
-          if (isActive) {
-            tl.to([bar, text], { opacity: 1, x: 0, duration: dur, ease, stagger: prefersReduced ? 0 : stagger }, 0);
-          } else {
-            tl.to([bar, text], { opacity: 0, x: -14, duration: dur * 0.6, ease }, 0);
-          }
-        }
       });
 
       tlRef.current = tl;
     },
-    [active, count, expandRatio, duration, ease, vertical, tilt, parallax, grayscale, showLabels, stagger, prefersReduced]
+    [active, count, expandRatio, duration, ease, vertical, tilt, parallax, grayscale, prefersReduced]
   );
 
   useEffect(() => {
@@ -292,8 +278,8 @@ const AccordionGallery = ({
             </span>
             {showLabels && (
               <span className="ag-panel__label" aria-hidden="true">
-                <span className="ag-panel__bar" ref={(el: HTMLSpanElement | null) => { barRefs.current[i] = el; }} />
-                <span className="ag-panel__text" ref={(el: HTMLSpanElement | null) => { textRefs.current[i] = el; }}>
+                <span className="ag-panel__bar" />
+                <span className="ag-panel__text">
                   {item.label}
                 </span>
               </span>

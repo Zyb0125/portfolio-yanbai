@@ -108,6 +108,7 @@
     color-mix(in srgb, var(--ag-overlay) calc(var(--ag-dim, 0.35) * 100%), transparent);
 }
 
+/* label (bar + text) — CSS-driven show/hide, no GSAP per-frame overhead */
 .ag-panel__label {
   position: absolute;
   left: 20px;
@@ -127,6 +128,10 @@
   border-radius: 3px;
   background: var(--ag-accent);
   opacity: 0;
+  transform: translateX(-10px) scaleY(0.6);
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 0 12px color-mix(in srgb, var(--ag-accent) 60%, transparent);
 }
 
@@ -140,7 +145,18 @@
   overflow: hidden;
   text-overflow: ellipsis;
   opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* Active panel: show label via CSS (replaces GSAP) */
+.ag-panel--active .ag-panel__bar,
+.ag-panel--active .ag-panel__text {
+  opacity: 1;
+  transform: translateX(0) scaleY(1);
 }
 
 @media (max-width: 520px) {
