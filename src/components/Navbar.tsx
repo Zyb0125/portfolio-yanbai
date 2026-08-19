@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { siteContent } from '../data/content'
+import styles from './Navbar.module.css'
 
 const navItems = [
   { label: 'Home', cn: '首页', href: '#hero', key: 'hero' },
@@ -8,25 +9,56 @@ const navItems = [
   { label: 'Contact', cn: '联系', href: '#contact', key: 'contact' },
 ]
 
+const SCROLL_THRESHOLD = 24
+
 export default function Navbar() {
   const [active, setActive] = useState('hero')
   const [menuOpen, setMenuOpen] = useState(false)
+  // 顶部 / 滚动后两种状态
+  const [scrolled, setScrolled] = useState(false)
   const drawerRef = useRef<HTMLDivElement>(null)
 
+  // 节流的滚动处理：active section + 顶部/收缩状态切换
   useEffect(() => {
-    const sections = navItems.map((n) => document.querySelector(n.href) as HTMLElement | null).filter(Boolean) as HTMLElement[]
-    const handler = () => {
-      const y = window.scrollY + window.innerHeight * 0.35
+    let ticking = false
+    let lastTriggerY = 0
+
+    const sections = navItems
+      .map((n) => document.querySelector(n.href) as HTMLElement | null)
+      .filter(Boolean) as HTMLElement[]
+
+    const update = () => {
+      const y = window.scrollY
+
+      // 1. 顶部 / 收缩状态（>24px 即收缩）
+      const shouldScroll = y > SCROLL_THRESHOLD
+      if (shouldScroll !== scrolled) {
+        setScrolled(shouldScroll)
+      }
+
+      // 2. 活动 section 高亮
+      const probeY = y + window.innerHeight * 0.35
       let current = sections[0]?.id ?? 'hero'
       for (const s of sections) {
-        if (s.offsetTop <= y) current = s.id
+        if (s.offsetTop <= probeY) current = s.id
       }
-      setActive(current)
+      if (current !== active) setActive(current)
+
+      lastTriggerY = y
+      ticking = false
     }
-    handler()
+
+    const handler = () => {
+      if (ticking) return
+      ticking = true
+      // rAF 节流：让浏览器只在下一帧前做出一次更新
+      window.requestAnimationFrame(update)
+    }
+
+    update()
     window.addEventListener('scroll', handler, { passive: true })
     return () => window.removeEventListener('scroll', handler)
-  }, [])
+  }, [active, scrolled])
 
   // 打开抽屉时锁定 body 滚动，关闭时恢复
   useEffect(() => {
@@ -49,54 +81,70 @@ export default function Navbar() {
     setMenuOpen(false)
   }
 
+  // 顶部 vs 滚动后的外层 class
+  const navClass = scrolled
+    ? `${styles.navbar} ${styles.navbarScrolled}`
+    : `${styles.navbar} ${styles.navbarTop}`
+
+  const innerClass = scrolled
+    ? `${styles.inner} ${styles.innerScrolled}`
+    : styles.inner
+
   return (
     <>
-      <nav className="navbar" role="navigation" aria-label="Primary">
-        <div className="navbar__inner">
+      <nav className={navClass} role="navigation" aria-label="Primary">
+        <div className={innerClass}>
           <a
             href="#hero"
-            className="navbar__logo"
+            className={styles.logo}
             onClick={(e) => {
               e.preventDefault()
               scrollTo('#hero')
             }}
           >
-            <span className="navbar__logo-mark">YB</span>
-            <span className="navbar__logo-text">{siteContent.nameEn}</span>
+            <span className={styles.logoMark}>YB</span>
+            <span className={styles.logoText}>{siteContent.nameEn}</span>
           </a>
 
           {/* Desktop nav links */}
-          <ul className="navbar__nav" aria-label="Desktop navigation">
-            {navItems.map((item, i) => (
-              <li key={item.key} className="navbar__nav-item">
-                <a
-                  href={item.href}
-                  className={`navbar__link ${active === item.key ? 'is-active' : ''}`}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    scrollTo(item.href)
-                  }}
-                  aria-current={active === item.key ? 'page' : undefined}
-                >
-                  <span className="navbar__link-en">{item.label}</span>
-                  <span className="navbar__link-cn">{item.cn}</span>
-                </a>
-                {i < navItems.length - 1 && <span className="navbar__nav-dot" aria-hidden="true" />}
-              </li>
-            ))}
+          <ul className={styles.nav} aria-label="Desktop navigation">
+            {navItems.map((item, i) => {
+              const linkClass = active === item.key
+                ? `${styles.link} ${styles.linkActive}`
+                : styles.link
+              return (
+                <li key={item.key} className={styles.navItem}>
+                  <a
+                    href={item.href}
+                    className={linkClass}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      scrollTo(item.href)
+                    }}
+                    aria-current={active === item.key ? 'page' : undefined}
+                  >
+                    <span className={styles.linkEn}>{item.label}</span>
+                    <span className={styles.linkCn}>{item.cn}</span>
+                  </a>
+                  {i < navItems.length - 1 && (
+                    <span className={styles.navDot} aria-hidden="true" />
+                  )}
+                </li>
+              )
+            })}
           </ul>
 
           {/* Mobile hamburger button */}
           <button
-            className="navbar__hamburger"
+            className={styles.hamburger}
             onClick={() => setMenuOpen(true)}
             aria-label="打开导航菜单"
             aria-expanded={menuOpen}
             aria-controls="mobile-drawer"
           >
-            <span className="navbar__hamburger-bar" />
-            <span className="navbar__hamburger-bar" />
-            <span className="navbar__hamburger-bar" />
+            <span className={styles.hamburgerBar} />
+            <span className={styles.hamburgerBar} />
+            <span className={styles.hamburgerBar} />
           </button>
         </div>
       </nav>
@@ -104,7 +152,7 @@ export default function Navbar() {
       {/* Mobile drawer overlay */}
       {menuOpen && (
         <div
-          className="navbar__drawer-overlay"
+          className={styles.drawerOverlay}
           onClick={() => setMenuOpen(false)}
           aria-hidden="true"
         />
@@ -114,23 +162,23 @@ export default function Navbar() {
       <div
         id="mobile-drawer"
         ref={drawerRef}
-        className={`navbar__drawer ${menuOpen ? 'is-open' : ''}`}
+        className={`${styles.drawer} ${menuOpen ? styles.drawerOpen : ''}`}
         aria-hidden={!menuOpen}
       >
-        <div className="navbar__drawer-header">
+        <div className={styles.drawerHeader}>
           <a
             href="#hero"
-            className="navbar__logo"
+            className={styles.logo}
             onClick={(e) => {
               e.preventDefault()
               scrollTo('#hero')
             }}
           >
-            <span className="navbar__logo-mark">YB</span>
-            <span className="navbar__logo-text">{siteContent.nameEn}</span>
+            <span className={styles.logoMark}>YB</span>
+            <span className={styles.logoText}>{siteContent.nameEn}</span>
           </a>
           <button
-            className="navbar__drawer-close"
+            className={styles.drawerClose}
             onClick={() => setMenuOpen(false)}
             aria-label="关闭导航菜单"
           >
@@ -140,24 +188,29 @@ export default function Navbar() {
           </button>
         </div>
 
-        <ul className="navbar__drawer-nav" role="menu">
-          {navItems.map((item) => (
-            <li key={item.key} role="none">
-              <a
-                href={item.href}
-                className={`navbar__drawer-link ${active === item.key ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollTo(item.href)
-                }}
-                role="menuitem"
-                aria-current={active === item.key ? 'page' : undefined}
-              >
-                <span className="navbar__drawer-link-en">{item.label}</span>
-                <span className="navbar__drawer-link-cn">{item.cn}</span>
-              </a>
-            </li>
-          ))}
+        <ul className={styles.drawerNav} role="menu">
+          {navItems.map((item) => {
+            const drawerLinkClass = active === item.key
+              ? `${styles.drawerLink} ${styles.drawerLinkActive}`
+              : styles.drawerLink
+            return (
+              <li key={item.key} role="none">
+                <a
+                  href={item.href}
+                  className={drawerLinkClass}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollTo(item.href)
+                  }}
+                  role="menuitem"
+                  aria-current={active === item.key ? 'page' : undefined}
+                >
+                  <span className={styles.drawerLinkEn}>{item.label}</span>
+                  <span className={styles.drawerLinkCn}>{item.cn}</span>
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </>
