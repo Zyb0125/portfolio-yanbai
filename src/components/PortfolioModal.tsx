@@ -79,7 +79,7 @@ export default function PortfolioModal({
     const link = document.createElement('a');
     link.href = downloadUrl || imageSrc;
     // 从路径中提取文件名作为下载名
-    const filename = (downloadUrl || imageSrc).split('/').pop() || 'portfolio.png';
+    const filename = (downloadUrl || imageSrc).split('/').pop() || 'portfolio.jpg';
     link.download = filename;
     document.body.appendChild(link);
     link.click();

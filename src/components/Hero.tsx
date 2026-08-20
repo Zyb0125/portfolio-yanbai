@@ -16,7 +16,7 @@ export default function Hero() {
   const [isPortfolioOpen, setIsPortfolioOpen] = useState(false)
 
   // 本地作品集长图资源路径（public 目录下的图片）
-  const portfolioImage = '/images/portfolio.png'
+  const portfolioImage = '/images/portfolio.jpg'
 
   return (
     <section className="hero" id="hero">
@@ -47,18 +47,28 @@ export default function Hero() {
             <span className="hero__eyebrow-tag">Design Works</span>
 
             <h1 className="hero__title">
-              <ShinyText
-                text={siteContent.nameEn}
-                speed={2}
-                delay={0}
-                color="#60a5fa"
-                shineColor="#93c5fd"
-                spread={90}
-                direction="right"
-                className="hero__title-en"
-              />
-              <span className="hero__title-cn">{siteContent.name}</span>
-            </h1>
+           <ShinyText
+           text="UI/UX"
+          speed={2}
+          delay={0}
+          color="#f0f6ff"
+          shineColor="#f0f6ff"
+          spread={90}
+          direction="right"
+          className="hero__title-en"
+         />
+         <ShinyText
+         text=" DESIGN WORKS"
+         speed={2}
+         delay={0}
+         color="#60a5fa"
+         shineColor="#93c5fd"
+         spread={90}
+         direction="right"
+         className="hero__title-en"
+         />
+  <span className="hero__title-cn">{siteContent.name}</span>
+</h1>
 
             <p className="hero__subtitle">{siteContent.heroSubtitle}</p>
 
