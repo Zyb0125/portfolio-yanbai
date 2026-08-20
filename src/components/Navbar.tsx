@@ -21,7 +21,8 @@ export default function Navbar() {
   // 节流的滚动处理：active section + 顶部/收缩状态切换
   useEffect(() => {
     let ticking = false
-    let lastTriggerY = 0
+    // 删除下面这一行，或者改名加下划线
+  // let _lastTriggerY = 0
 
     const sections = navItems
       .map((n) => document.querySelector(n.href) as HTMLElement | null)
@@ -44,7 +45,7 @@ export default function Navbar() {
       }
       if (current !== active) setActive(current)
 
-      lastTriggerY = y
+        // _lastTriggerY = y
       ticking = false
     }
 

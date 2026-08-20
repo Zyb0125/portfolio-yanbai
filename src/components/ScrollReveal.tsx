@@ -27,7 +27,7 @@ export default function ScrollReveal({
   style,
   delay = 0,
   staggerIndex = 0,
-  tag: Tag = 'div',
+  // tag = 'div',
 }: ScrollRevealProps) {
   const { ref, isInView } = useScrollReveal<HTMLDivElement>({
     threshold: reveal.threshold,

@@ -125,7 +125,8 @@ const SpecularButton = ({
     autoAnimate,
   });
   // Detect touch on first user interaction to avoid SSR / module-load issues
-  const [isTouch, setIsTouch] = useState(false);
+  const [_isTouch, setIsTouch] = useState(false);
+  // 保留上述未使用部分    const [isTouch, setIsTouch] = useState(false);
   const touchDetected = useRef(false);
 
   useEffect(() => {
