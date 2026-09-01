@@ -81,10 +81,16 @@ const AccordionGallery = ({
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : false;
 
-  // On touch devices, force click trigger instead of hover
   const isTouch = typeof window !== 'undefined' &&
     ('ontouchstart' in window || navigator.maxTouchPoints > 0);
   const resolvedTrigger = isTouch ? 'click' : trigger;
+
+  // Detect mobile viewport at call-time, not render-time, so ResizeObserver
+  // callbacks always use the current window size even after resize events.
+  const isMobileViewport = () =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(max-width: 520px)').matches
+      : false;
 
   const applyLayout = useCallback(
     (animate: boolean) => {
@@ -107,7 +113,16 @@ const AccordionGallery = ({
         const rot = isActive ? 0 : i < active ? tilt : -tilt;
         const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
 
-        tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+        // On mobile, skip GSAP flexGrow — CSS handles accordion height via data-active.
+        // GSAP does not reliably animate flexGrow, and inline styles would require
+        // !important to override. We only animate rotate transform on mobile.
+        if (!isMobileViewport()) {
+          tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+        } else if (dur > 0) {
+          tl.to(panel, { ...rotProp, duration: dur, ease }, 0);
+        } else {
+          gsap.set(panel, rotProp);
+        }
 
         if (media) {
           const drift = Math.max(-1.5, Math.min(1.5, active - i));
@@ -237,6 +252,7 @@ const AccordionGallery = ({
             ref={(el: HTMLElement | null) => { panelRefs.current[i] = el; }}
             className={`ag-panel${isActive ? ' ag-panel--active' : ''}`}
             style={{ borderRadius: `${radius}px` }}
+            data-active={isActive ? 'true' : 'false'}
             href={item.link || undefined}
             onClick={(e: React.MouseEvent) => {
               // hover 模式下点击也触发回调（打开详情弹窗），阻止链接默认跳转

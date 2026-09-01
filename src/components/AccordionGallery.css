@@ -163,34 +163,82 @@
   .accordion-gallery {
     flex-direction: column;
     perspective: none;
+    /* Container needs a defined min-height so absolutely-positioned panel
+       children have a containing block with non-zero height. */
+    min-height: calc(120px * 3);
     height: auto !important;
-    min-height: auto;
     max-height: none;
   }
+
   .ag-panel {
-    min-height: 120px;
-    transform: none !important;
-    flex-direction: column;
-  }
-  .ag-panel__frame {
+    /* Establish containing block for absolutely-positioned children */
     position: relative;
-    width: 100%;
-    height: 200px;
+    /* Fill container width (stacked column), respect min-height */
+    height: 100%;
+    min-height: 120px;
+    flex-direction: column;
+    /* Remove 3-D transform that breaks column height distribution */
+    transform: none !important;
+    /* Make it a flex column so the label (non-positioned) participates in
+       layout and gives the panel intrinsic height */
+    display: flex;
+    flex: 1;
   }
+
+  .ag-panel__frame {
+    /* Use flex-grow to fill available height instead of inset: 0,
+       which requires parent to have an explicit height (broken on mobile). */
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 180px;
+    overflow: hidden;
+  }
+
   .ag-panel__media {
+    /* Always fill the frame — no centering needed on mobile */
     width: 100% !important;
     height: 100% !important;
+    min-height: 180px;
     left: 0 !important;
     top: 0 !important;
     transform: none !important;
   }
+
   .ag-panel__label {
+    position: relative;
     left: 14px;
-    bottom: 14px;
+    bottom: auto;
     right: 14px;
+    top: auto;
+    margin-top: 8px;
+    /* Re-enable pointer events so labels are tappable on mobile */
+    pointer-events: auto;
   }
+
   .ag-panel__text {
     font-size: 1rem;
+  }
+
+  .ag-panel__bar {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ag-panel__text {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* CSS-driven accordion: data-active panel grows to fill more height.
+     This replaces GSAP flexGrow on mobile (GSAP can't reliably animate flexGrow).
+     Non-active panels get equal flex share; active panel gets extra space. */
+  .ag-panel[data-active='true'] {
+    flex: 1.4;
+  }
+
+  .ag-panel[data-active='false'] {
+    flex: 1;
   }
 }
 

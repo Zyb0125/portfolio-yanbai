@@ -14,60 +14,75 @@ const SCROLL_THRESHOLD = 24
 export default function Navbar() {
   const [active, setActive] = useState('hero')
   const [menuOpen, setMenuOpen] = useState(false)
-  // 顶部 / 滚动后两种状态
   const [scrolled, setScrolled] = useState(false)
+
+  // 始终保持最新 state 的 ref，绕过空依赖 useEffect 的闭包陷阱
+  const activeRef = useRef(active)
+  const scrolledRef = useRef(scrolled)
+
+  useEffect(() => { activeRef.current = active }, [active])
+  useEffect(() => { scrolledRef.current = scrolled }, [scrolled])
+
   const drawerRef = useRef<HTMLDivElement>(null)
 
-  // 节流的滚动处理：active section + 顶部/收缩状态切换
+  // ── 滚动监听：只挂载一次，不依赖 [active, scrolled] ──────────────────
   useEffect(() => {
-    let ticking = false
-    // 删除下面这一行，或者改名加下划线
-  // let _lastTriggerY = 0
-
     const sections = navItems
       .map((n) => document.querySelector(n.href) as HTMLElement | null)
       .filter(Boolean) as HTMLElement[]
 
+    let ticking = false
+
     const update = () => {
       const y = window.scrollY
 
-      // 1. 顶部 / 收缩状态（>24px 即收缩）
+      // scrolled 状态：向下滚 > 24px 启用磨砂收缩样式
       const shouldScroll = y > SCROLL_THRESHOLD
-      if (shouldScroll !== scrolled) {
+      if (shouldScroll !== scrolledRef.current) {
+        scrolledRef.current = shouldScroll
         setScrolled(shouldScroll)
       }
 
-      // 2. 活动 section 高亮
-      const probeY = y + window.innerHeight * 0.35
-      let current = sections[0]?.id ?? 'hero'
-      for (const s of sections) {
-        if (s.offsetTop <= probeY) current = s.id
+      // 边界判断：距顶部 ≤ 20px 时强制高亮回第一个 section
+      if (y <= 20) {
+        if (activeRef.current !== sections[0]?.id) {
+          activeRef.current = sections[0]?.id ?? 'hero'
+          setActive(sections[0]?.id ?? 'hero')
+        }
+      } else {
+        // 活动 section 高亮：根据滚动位置探测
+        const probeY = y + window.innerHeight * 0.35
+        let current = sections[0]?.id ?? 'hero'
+        for (const s of sections) {
+          if (s.offsetTop <= probeY) current = s.id
+        }
+        if (current !== activeRef.current) {
+          activeRef.current = current
+          setActive(current)
+        }
       }
-      if (current !== active) setActive(current)
 
-        // _lastTriggerY = y
       ticking = false
     }
 
     const handler = () => {
       if (ticking) return
       ticking = true
-      // rAF 节流：让浏览器只在下一帧前做出一次更新
       window.requestAnimationFrame(update)
     }
 
-    update()
+    update() // 初始化一次，保证首屏状态正确
     window.addEventListener('scroll', handler, { passive: true })
     return () => window.removeEventListener('scroll', handler)
-  }, [active, scrolled])
+  }, []) // 空依赖：监听器只创建一次，ref 保证读取最新 state
 
-  // 打开抽屉时锁定 body 滚动，关闭时恢复
+  // ── body 滚动锁 ───────────────────────────────────────────────────
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
-  // 点击遮罩或 ESC 关闭抽屉
+  // ── ESC 关闭抽屉 ─────────────────────────────────────────────────
   useEffect(() => {
     if (!menuOpen) return
     const handleKey = (e: KeyboardEvent) => {
@@ -82,7 +97,7 @@ export default function Navbar() {
     setMenuOpen(false)
   }
 
-  // 顶部 vs 滚动后的外层 class
+  // ── class 组合 ───────────────────────────────────────────────────
   const navClass = scrolled
     ? `${styles.navbar} ${styles.navbarScrolled}`
     : `${styles.navbar} ${styles.navbarTop}`
@@ -98,10 +113,7 @@ export default function Navbar() {
           <a
             href="#hero"
             className={styles.logo}
-            onClick={(e) => {
-              e.preventDefault()
-              scrollTo('#hero')
-            }}
+            onClick={(e) => { e.preventDefault(); scrollTo('#hero') }}
           >
             <span className={styles.logoMark}>YB</span>
             <span className={styles.logoText}>{siteContent.nameEn}</span>
@@ -118,10 +130,7 @@ export default function Navbar() {
                   <a
                     href={item.href}
                     className={linkClass}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      scrollTo(item.href)
-                    }}
+                    onClick={(e) => { e.preventDefault(); scrollTo(item.href) }}
                     aria-current={active === item.key ? 'page' : undefined}
                   >
                     <span className={styles.linkEn}>{item.label}</span>
@@ -135,7 +144,7 @@ export default function Navbar() {
             })}
           </ul>
 
-          {/* Mobile hamburger button */}
+          {/* Mobile hamburger */}
           <button
             className={styles.hamburger}
             onClick={() => setMenuOpen(true)}
@@ -170,10 +179,7 @@ export default function Navbar() {
           <a
             href="#hero"
             className={styles.logo}
-            onClick={(e) => {
-              e.preventDefault()
-              scrollTo('#hero')
-            }}
+            onClick={(e) => { e.preventDefault(); scrollTo('#hero') }}
           >
             <span className={styles.logoMark}>YB</span>
             <span className={styles.logoText}>{siteContent.nameEn}</span>
@@ -199,10 +205,7 @@ export default function Navbar() {
                 <a
                   href={item.href}
                   className={drawerLinkClass}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    scrollTo(item.href)
-                  }}
+                  onClick={(e) => { e.preventDefault(); scrollTo(item.href) }}
                   role="menuitem"
                   aria-current={active === item.key ? 'page' : undefined}
                 >

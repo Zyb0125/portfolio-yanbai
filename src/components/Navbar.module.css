@@ -1,6 +1,11 @@
 /* ── Navbar (CSS Module) ──
-   Outer container: takes top row when expanded, shrinks to a centered
-   pill with rounded corners after the user scrolls past 24px. */
+   Outer .navbar: purely a fixed positioning shell, z-index anchor,
+   and animation coordinator. It must NEVER carry its own background or
+   backdrop-filter — those belong to .inner only.
+   - backdrop-filter on a fixed, top-0 element blurs BEYOND the viewport
+     top edge (nothing to composite against → white artifact on every frame)
+   - A solid background-color on the outer shell is always visible behind
+     the near-transparent background-image, producing a dark rectangle. */
 
 .navbar {
   position: fixed;
@@ -9,29 +14,27 @@
   right: 0;
   z-index: 100;
   padding: 0 var(--gutter, 32px);
+  /* Completely transparent — no background, no blur. The inner pill handles
+     all visual rendering. Having two simultaneous backdrop-filter layers on
+     nested fixed elements creates compounding artifacts at the viewport top. */
   background: transparent;
-  border: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  border: none;
   pointer-events: none;
-  /* Smoothly animate top / padding / max-width on state swap */
   transition:
     padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* High / expanded state — default */
+/* Expanded state: full-width bar anchored at top */
 .navbarTop {
   padding-top: 0;
   padding-bottom: 0;
-  background: rgba(6, 6, 8, 0.6);
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  border-bottom: 1px solid var(--border);
   pointer-events: auto;
 }
 
-/* Scrolled / compact state — rounded pill that floats down from the top */
+/* Scrolled state: pill floats down 12 px. Outer stays transparent. */
 .navbarScrolled {
   top: 12px;
   padding-top: 0;
@@ -39,39 +42,103 @@
   pointer-events: auto;
 }
 
+/* ── Inner: the ONLY visual surface of the navbar ──────────────────────
+   border-radius lives on .inner (not .innerScrolled) so it never appears
+   "for the first time" when the scrolled class toggles — Chromium rebuilds
+   the compositing layer when a previously-undefined property becomes
+   defined, producing a 1-frame white flash. Keeping border-radius and
+   transform: translateZ(0) constant on .inner keeps the layer stable.
+
+   Default state: transparent surface (looks like a normal top bar with
+   no background), 0px border-radius (sits edge-to-edge).
+   Scrolled state: reveals a frosted glass surface with border + shadow. */
 .inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--nav-height, 80px);
   width: 100%;
-  /* Expanded: edge-to-edge inner */
   padding-inline: 120px;
-  background: transparent;
-  border: none;
+
+  /* Always-on dark base — the rgba layer on top animates, this never
+     disappears, so there's no "naked" alpha=0 frame for backdrop-filter
+     to composite as white. */
+  background-color: var(--bg-base, #060608);
+
+  /* Transparent overlay — .innerScrolled swaps this in for the frosted look.
+     background-color animates (no filter/transform changes), so no layer
+     rebuild → no flash. */
+  background-image: linear-gradient(rgba(6, 6, 8, 0), rgba(6, 6, 8, 0));
+
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+
+  /* Border stays 1px wide on all sides in both states, only the color
+     and individual side visibility change — no thickness animation,
+     no layer rebuild. */
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
+
+  /* Permanent border-radius — present from the very first paint. Even
+     when it reads as 0 (square corners), Chromium has already prepared
+     the compositing layer for it, so .innerScrolled doesn't trigger a
+     layer rebuild. */
+  border-radius: 0;
+
+  box-shadow: none;
+
+  /* 0.22s transition per spec. Width/height/radius animate first; the
+     frosted look (background-image / border-color / box-shadow) fades
+     in 0.1s later so the pill shape is already visible by the time
+     the surface darkens. */
   transition:
-    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-image 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+
+  /* GPU compositor promotion. transform + will-change keep the layer
+     allocated across class swaps, eliminating the rebuild flash. */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform, backdrop-filter;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  isolation: isolate;
+  contain: layout paint;
 }
 
-/* Scrolled inner: shorter pill with rounded corners, centered */
+/* Scrolled inner: centered pill with frosted-glass surface.
+   NOTE: no border-radius here — it's already set permanently on .inner
+   and merely transitions from 0 → 999px via the inherited value below. */
 .innerScrolled {
   width: min(960px, calc(100% - 32px));
   max-width: min(960px, calc(100% - 32px));
   height: 56px;
   margin: 0 auto;
   padding-inline: 28px;
-  background: rgba(6, 6, 8, 0.72);
+
+  /* Reveal the frosted surface by raising the overlay alpha to 0.72.
+     background-color remains the opaque dark base; only the overlay
+     gradient changes, so there's no transparency flash. */
+  background-image: linear-gradient(rgba(6, 6, 8, 0.72), rgba(6, 6, 8, 0.72));
+
+  /* Slightly stronger blur for the pill — also permanent on .inner, no
+     on/off toggle. The blur value simply transitions via interpolation
+     (Chromium supports backdrop-filter length transitions). */
   backdrop-filter: blur(24px) saturate(1.3);
   -webkit-backdrop-filter: blur(24px) saturate(1.3);
+
   border: 1px solid var(--border);
+  border-bottom-color: var(--border);
+
+  /* Permanent round corners — value simply changes from 0 → 999px. */
   border-radius: 999px;
+
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
