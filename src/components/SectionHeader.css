@@ -57,10 +57,3 @@
 .section-header--center .section-header__desc {
   margin: 0 auto;
 }
-
-/* ↓ 就粘贴在这里，这是文件最后位置 */
-@media (max-width: 768px) {
-  .section-header__icon svg path {
-    fill: #124580;
-  }
-}

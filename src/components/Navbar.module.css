@@ -63,7 +63,7 @@
   /* Always-on dark base — the rgba layer on top animates, this never
      disappears, so there's no "naked" alpha=0 frame for backdrop-filter
      to composite as white. */
-  background-color: var(--bg-base, #060608);
+  background-color: transparent;
 
   /* Transparent overlay — .innerScrolled swaps this in for the frosted look.
      background-color animates (no filter/transform changes), so no layer
@@ -125,7 +125,7 @@
   /* Reveal the frosted surface by raising the overlay alpha to 0.72.
      background-color remains the opaque dark base; only the overlay
      gradient changes, so there's no transparency flash. */
-  background-image: linear-gradient(rgba(6, 6, 8, 0.72), rgba(6, 6, 8, 0.72));
+  background-image: linear-gradient(rgba(6, 6, 8, 0.30), rgba(6, 6, 8, 0.30));
 
   /* Slightly stronger blur for the pill — also permanent on .inner, no
      on/off toggle. The blur value simply transitions via interpolation
