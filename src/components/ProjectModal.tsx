@@ -123,6 +123,17 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
             {project.details && <p className="project-modal__details">{project.details}</p>}
           </div>
 
+          {/* 能力标签：证明这个项目用到了什么方法 */}
+          {project.tags && project.tags.length > 0 && (
+            <div className="project-modal__tags">
+              {project.tags.map((tag) => (
+                <span key={tag} className="project-modal__tag-item">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
           {/* 多张项目展示图排版 */}
           {galleryImages.length > 1 && (
             <div className="project-modal__gallery">

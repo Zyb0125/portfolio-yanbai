@@ -14,6 +14,7 @@ type GalleryItem = {
   category?: string;
   year?: string;
   images?: string[];
+  tags?: string[];
 };
 
 export default function Projects() {
@@ -27,6 +28,7 @@ export default function Projects() {
     images?: string[];
     video?: string;
     year?: string;
+    tags?: string[];
   } | null>(null);
 
   const galleryItems: GalleryItem[] = siteContent.projects.map((project) => ({
@@ -38,6 +40,7 @@ export default function Projects() {
     year: project.year,
     video: (project as { video?: string }).video,
     images: (project as { images?: string[] }).images,
+    tags: (project as { tags?: string[] }).tags,
   }));
 
   const handleItemClick = (_index: number, item: GalleryItem) => {
@@ -50,6 +53,7 @@ export default function Projects() {
       images: item.images,
       video: item.video,
       year: item.year,
+      tags: item.tags,
     });
     setModalOpen(true);
   };
@@ -61,7 +65,7 @@ export default function Projects() {
           <SectionHeader
             label="Selected Work"
             title="项目介绍"
-            description="涵盖航天科技 B 端、AI 产品界面与品牌视觉等方向的代表性案例"
+            description="卫星测控、数据可视化大屏与工业监测系统 —— 涵盖信息架构、栅格化设计、图标体系与遥测可视化的完整落地案例"
             shinyTitle={true}
             shinyLabel={true}
             titleColor="#ffffff"

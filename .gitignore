@@ -32,3 +32,11 @@ lerna-debug.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# Temporary verification artifacts (local only)
+_dist_check/
+_*.py
+_*.log
+_*.txt
+_*.pdf
+*.bak

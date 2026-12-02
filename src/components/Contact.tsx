@@ -10,7 +10,7 @@ export default function Contact() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('yanbaiz04@gmail.com')
+      await navigator.clipboard.writeText(contact.email)
       setShowToast(true)
       setTimeout(() => setShowToast(false), 2000)
     } catch (err) {
@@ -43,6 +43,23 @@ export default function Contact() {
             <span className="contact__title-accent">{contact.headlineAccent}</span>
           </h2>
           <p className="contact__desc">{contact.description}</p>
+
+          <ScrollReveal staggerIndex={1}>
+            <div className="contact__meta">
+              <div className="contact__meta-item">
+                <span className="contact__meta-label">Base</span>
+                <span className="contact__meta-value">北京</span>
+              </div>
+              <div className="contact__meta-item">
+                <span className="contact__meta-label">Focus</span>
+                <span className="contact__meta-value">数据大屏 / B端中后台 UX</span>
+              </div>
+              <div className="contact__meta-item">
+                <span className="contact__meta-label">Status</span>
+                <span className="contact__meta-value">可到岗时间面议</span>
+              </div>
+            </div>
+          </ScrollReveal>
 
           <ScrollReveal staggerIndex={1}>
             <BorderGlow

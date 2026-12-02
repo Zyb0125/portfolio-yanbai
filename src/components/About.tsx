@@ -11,7 +11,7 @@ import './About.css'
 const workExperiences = [
   {
     period: '2019-至今',
-    company: '北京微纳星空科技有限公司',
+    company: '北京微纳星空科技股份有限公司',
     position: 'UI/UX设计师',
     responsibilities: '负责航天测控B端系统、卫星数据可视化大屏、组件库体系搭建，独立完成航天类产品全链路UI&交互设计'
   },
@@ -22,16 +22,16 @@ const workExperiences = [
     responsibilities: '物联网管理后台、智能硬件配套可视化界面设计'
   },
   {
-    period: '早期\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0',
-    company: '北京超选科技有限公司',
+    period: '2015–2017',
+    company: '北京超选智能科技研究院',
     position: 'UI设计师',
     responsibilities: '品牌视觉体系、宣传物料、交互页面视觉输出'
   },
   {
-    period: '2016前\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0',
-    company: '国光设计院三所',
-    position: 'CAD现场深化设计师',
-    responsibilities: '五星酒店室内深化施工图绘制，对接现场落地施工'
+    period: '2011–2014',
+    company: '深圳市城市建设投资发展有限公司',
+    position: '室内设计师',
+    responsibilities: '五星酒店室内精装施工图深化绘制，驻场对接施工方解决图纸落地问题'
   }
 ]
 
@@ -63,9 +63,9 @@ export default function About() {
 
   const certificates: Certificate[] = [
     {
-      label: '中级设计师',
+      label: '设计中级职称',
       image: '/images/designer-cert.png',
-      title: '中级设计师证书',
+      title: '设计专业中级职称证书',
     },
     {
       label: 'Google UX Design',

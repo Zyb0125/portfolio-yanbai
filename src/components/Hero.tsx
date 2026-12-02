@@ -72,6 +72,16 @@ export default function Hero() {
 
             <p className="hero__subtitle">{siteContent.heroSubtitle}</p>
 
+            {/* 关键数字：用客观事实替代形容词，3 秒建立分量 */}
+            <div className="hero__stats">
+              {siteContent.about.stats.map((stat) => (
+                <div key={stat.label} className="hero__stat">
+                  <span className="hero__stat-value">{stat.value}</span>
+                  <span className="hero__stat-label">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+
             <div className="hero__actions">
               <SpecularButton
                 size="lg"

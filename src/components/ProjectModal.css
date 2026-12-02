@@ -146,6 +146,26 @@
   color: var(--text-muted, #71717a);
 }
 
+/* ── 能力标签组：证明项目用到了什么方法 ── */
+.project-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 48px 28px;
+}
+
+.project-modal__tag-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary, #a1a1aa);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 6px;
+}
+
 /* ── 多张项目展示图排版 ── */
 .project-modal__gallery {
   display: flex;
@@ -227,6 +247,10 @@
 
   .project-modal__info {
     padding: 24px 24px 20px;
+  }
+
+  .project-modal__tags {
+    padding: 0 24px 22px;
   }
 
   .project-modal__gallery {
